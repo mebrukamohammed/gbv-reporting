@@ -50,9 +50,8 @@ export default function PolicePortalPage() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [showUnsharedAudit, setShowUnsharedAudit] = useState(false);
 
-  // Simulated clock / +3 days escalation state
+  // Escalation offset & banner state
   const [simulatedDaysOffset, setSimulatedDaysOffset] = useState(0);
-  const [effectiveNow, setEffectiveNow] = useState(() => new Date());
   const [simulatingEscalation, setSimulatingEscalation] = useState(false);
   const [bannerNotice, setBannerNotice] = useState('');
 
@@ -60,10 +59,6 @@ export default function PolicePortalPage() {
   const [replyText, setReplyText] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
   const [liveCall, setLiveCall] = useState(null);
-
-  useEffect(() => {
-    setEffectiveNow(new Date(Date.now() + simulatedDaysOffset * 24 * 60 * 60 * 1000));
-  }, [simulatedDaysOffset]);
 
   const loadReports = async (keepSelectedId = null) => {
     setLoading(true);
@@ -334,11 +329,10 @@ export default function PolicePortalPage() {
               </h1>
               <p className="text-xs sm:text-sm text-purple-800/80 mt-1">
                 Displays only reports where the user opted into <strong>Legal Interference</strong>{' '}
-                (<code>legal_interference = true</code>). Simulated Clock:{' '}
-                <strong>{effectiveNow.toLocaleDateString()}</strong>{' '}
+                (<code>legal_interference = true</code>).{' '}
                 {simulatedDaysOffset > 0 && (
                   <span className="ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
-                    +{simulatedDaysOffset} Days
+                    SLA Offset: +{simulatedDaysOffset} Days
                   </span>
                 )}
               </p>
