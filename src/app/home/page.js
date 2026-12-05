@@ -18,11 +18,11 @@ import {
   ChevronLeft,
   ChevronRight,
   LogOut,
-  X,
-  Lock,
 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import AuthModal from '../components/AuthModal';
 
-// 1. Custom Melhik (መልሕቅ) SVG Logo matching your design (Roof + Anchor + Cradling Hands)
+// Custom Melhik (መልሕቅ) SVG Logo (Roof + Anchor + Cradling Hands)
 function MelhikLogo({ className = 'w-12 h-12' }) {
   return (
     <svg
@@ -92,7 +92,7 @@ function MelhikLogo({ className = 'w-12 h-12' }) {
   );
 }
 
-// 2. Multilingual Content Dictionary (EN, AM, OM, TI) including Translated Quotes
+// Multilingual Content Dictionary (EN, AM, OM, TI)
 const CONTENT = {
   en: {
     brandName: 'መልሕቅ',
@@ -105,6 +105,7 @@ const CONTENT = {
       police: 'Police Portal',
       signup: 'Create Account',
       login: 'Log In',
+      signout: 'Sign Out',
       quickExit: 'Quick Exit',
     },
     hero: {
@@ -132,34 +133,34 @@ const CONTENT = {
           role: "Ethiopian Women's Rights Activist",
           quote:
             'If I could save a single girl from a dreadful life ... I would have done my life’s mission.',
-          image: '/images/quotes/bogaletch.jpg',
+          image: '/bogalech.webp',
         },
         {
           name: 'Meaza Ashenafi',
           role: "Ethiopian Lawyer & Women's Rights Advocate",
           quote:
             'Justice should protect every woman, and every girl deserves to have her rights defended.',
-          image: '/images/quotes/meaza.jpg',
+          image: '/meaza.jpg',
         },
         {
           name: 'Nadia Murad',
           role: 'Human-Rights Activist & Nobel Laureate',
           quote: 'I want to be the last girl in the world with a story like mine.',
-          image: '/images/quotes/nadia.jpg',
+          image: '/nadia.jpg',
         },
         {
           name: 'Tarana Burke',
           role: '#MeToo Movement Founder',
           quote:
             'We owe future generations nothing less than a world free of sexual violence.',
-          image: '/images/quotes/tarana.jpg',
+          image: '/tarana.jpg',
         },
         {
           name: 'Malala Yousafzai',
           role: "Girls' Education Activist & Nobel Laureate",
           quote:
             'If you are serious about creating a safe, sustainable future for all children, then be serious about education.',
-          image: '/images/quotes/malala.jpg',
+          image: '/malala.jpg',
         },
       ],
     },
@@ -181,6 +182,7 @@ const CONTENT = {
       police: 'የፖሊስ ፖርታል',
       signup: 'መለያ ይፍጠሩ',
       login: 'ይግቡ',
+      signout: 'ውጣ',
       quickExit: 'በፍጥነት ውጣ',
     },
     hero: {
@@ -208,34 +210,34 @@ const CONTENT = {
           role: 'የኢትዮጵያ የሴቶች መብት ተሟጋች',
           quote:
             'አንዲትን ልጃገረድ እንኳ ከአስከፊ ህይወት ማዳን ከቻልኩ... የህይወት ተልዕኮዬን ተወጥቻለሁ።',
-          image: '/images/quotes/bogaletch.jpg',
+          image: '/bogalech.webp',
         },
         {
           name: 'መዓዛ አሸናፊ',
           role: 'የኢትዮጵያ የህግ ባለሙያ እና የሴቶች መብት ተሟጋች',
           quote:
             'ፍትህ እያንዳንዷን ሴት መጠበቅ አለበት፤ እያንዳንዷ ልጃገረድም መብቷ ሊከበርላት ይገባል።',
-          image: '/images/quotes/meaza.jpg',
+          image: '/meaza.jpg',
         },
         {
           name: 'ናዲያ ሙራድ',
           role: 'የሰብአዊ መብት ተሟጋች እና የኖቤል ተሸላሚ',
           quote: 'እንደ እኔ ያለ ታሪክ ያላት የመጨረሻዋ ልጃገረድ መሆን እፈልጋለሁ።',
-          image: '/images/quotes/nadia.jpg',
+          image: '/nadia.jpg',
         },
         {
           name: 'ታራና በርክ',
           role: 'የ #MeToo ንቅናቄ መስራች',
           quote:
             'ለመጪው ትውልድ ከጾታዊ ጥቃት የጸዳ ዓለም ከማስረከብ ያነሰ ዕዳ የለብንም።',
-          image: '/images/quotes/tarana.jpg',
+          image: '/tarana.jpg',
         },
         {
           name: 'ማላላ ዩሱፍዛይ',
           role: 'የሴቶች ትምህርት ተሟጋች እና የኖቤል ተሸላሚ',
           quote:
             'ለሁሉም ልጆች ደህንነቱ የተጠበቀ እና ዘላቂ የወደፊት ጊዜ ለመፍጠር ካሰባችሁ፣ ለትምህርት ትኩረት ስጡ።',
-          image: '/images/quotes/malala.jpg',
+          image: '/malala.jpg',
         },
       ],
     },
@@ -257,6 +259,7 @@ const CONTENT = {
       police: 'Poortaalii Poolisii',
       signup: 'Herrega Banadhu',
       login: 'Seeni',
+      signout: 'Ba’i',
       quickExit: 'Ariitiin Bahi',
     },
     hero: {
@@ -284,34 +287,34 @@ const CONTENT = {
           role: 'Falmituu Mirga Dubartootaa Itoophiyaa',
           quote:
             'Intala tokko qofa jireenya hamaa irraa oolchuu yoon danda’e... ergama jireenya koo raawwadheera.',
-          image: '/images/quotes/bogaletch.jpg',
+          image: '/bogalech.webp',
         },
         {
           name: 'Meaza Ashenafi',
           role: 'Abbaa Seeraa fi Falmituu Mirga Dubartootaa',
           quote:
             'Haqni dubartii hunda eeguu qaba, intalli hundis mirgi ishii kabajamuu qaba.',
-          image: '/images/quotes/meaza.jpg',
+          image: '/meaza.jpg',
         },
         {
           name: 'Nadia Murad',
           role: 'Falmituu Mirga Namoomaa fi Badhaafamtuu Noobel',
           quote: 'Addunyaa kana irratti intala seenaa akka koo qabdu ishee dhumaa ta’uun barbaada.',
-          image: '/images/quotes/nadia.jpg',
+          image: '/nadia.jpg',
         },
         {
           name: 'Tarana Burke',
           role: 'Hundeessituu Sochii #MeToo',
           quote:
             'Dhaloota dhufuuf addunyaa miidhaa saalaa irraa bilisa ta’e dhaalchisuun dirqama keenya.',
-          image: '/images/quotes/tarana.jpg',
+          image: 'tarana.jpg',
         },
         {
           name: 'Malala Yousafzai',
           role: 'Falmituu Barnoota Shamarranii fi Badhaafamtuu Noobel',
           quote:
             'Ijoollee hundaaf egeree nagaa uumuuf yoo yaaddan, barnootaaf xiyyeeffannoo kennaa.',
-          image: '/images/quotes/malala.jpg',
+          image: '/malala.jpg',
         },
       ],
     },
@@ -333,6 +336,7 @@ const CONTENT = {
       police: 'ፖርታል ፖሊስ',
       signup: 'ኣካውንት ክፈቲ',
       login: 'እተዊ',
+      signout: 'ውጻእ',
       quickExit: 'ብቕልጡፍ ውጻእ',
     },
     hero: {
@@ -360,34 +364,34 @@ const CONTENT = {
           role: 'ኢትዮጵያዊት ተጣባቒት መሰል ደቂ ኣንስትዮ',
           quote:
             'ንሓንቲ ጓል እኳ ካብ ሕማቕ ህይወት ከድሕን እንተኽኢለ... ናይ ህይወት ተልእኾይ ፈጺመ እየ።',
-          image: '/images/quotes/bogaletch.jpg',
+          image: '/bogalech.webp',
         },
         {
           name: 'መዓዛ ኣሸናፊ',
           role: 'ኢትዮጵያዊት በዓልቲ ሞያ ሕግን ተጣባቒት መሰል ደቂ ኣንስትዮን',
           quote:
             'ፍትሒ ንኹላ ሰበይቲ ክከላኸል ኣለዎ፤ ነፍሲ ወከፍ ጓል ድማ መሰላ ክኽበረላ ይግባእ።',
-          image: '/images/quotes/meaza.jpg',
+          image: '/meaza.jpg',
         },
         {
           name: 'ናድያ ሙራድ',
           role: 'ተጣባቒት ሰብኣዊ መሰላትን ተሸላሚት ኖቤልን',
           quote: 'ኣብዛ ዓለም ከም ናተይ ታሪኽ ዘለዋ ናይ መወዳእታ ጓል ክኸውን እደሊ።',
-          image: '/images/quotes/nadia.jpg',
+          image: '/nadia.jpg',
         },
         {
           name: 'ታራና በርክ',
           role: 'መስራቲት ምንቅስቓስ #MeToo',
           quote:
             'ንዝመጽእ ወለዶ ካብ ጾታዊ መጥቃዕቲ ናጻ ዝኾነት ዓለም ካብ ምርካብ ዝንእስ ዕዳ የብልናን።',
-          image: '/images/quotes/tarana.jpg',
+          image: 'tarana.jpg',
         },
         {
           name: 'ማላላ ዩሱፍዛይ',
           role: 'ተጣባቒት ትምህርቲ ኣዋልድን ተሸላሚት ኖቤልን',
           quote:
             'ንኹሎም ህጻናት ውሑስን ዘላቕን መጻኢ ክትፈጥሩ እንተደሊኹም፣ ንትምህርቲ ኣተኩሩ።',
-          image: '/images/quotes/malala.jpg',
+          image: '/malala.jpg',
         },
       ],
     },
@@ -405,9 +409,25 @@ export default function HomePage() {
   const [currentQuote, setCurrentQuote] = useState(0);
   const [authModal, setAuthModal] = useState(null); // 'login' | 'signup' | null
   const [heroImgError, setHeroImgError] = useState(false);
+  const [user, setUser] = useState(null);
 
   const t = CONTENT[lang] || CONTENT.en;
   const quotes = t.quotesSection.items;
+
+  // Listen to Supabase auth session
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   // Auto-slide quotes every 6 seconds
   useEffect(() => {
@@ -416,6 +436,11 @@ export default function HomePage() {
     }, 6000);
     return () => clearInterval(timer);
   }, [quotes.length]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+  };
 
   const handleQuickExit = () => {
     window.location.replace('https://www.google.com');
@@ -436,8 +461,8 @@ export default function HomePage() {
       {/* ==================== TOP NAVIGATION BAR ==================== */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-purple-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-          {/* Left: Melhik Brand Logo + Amharic Title */}
-          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          {/* Left: Melhik Brand Logo + Title */}
+          <Link href="/home" className="flex items-center gap-3 shrink-0 group">
             <MelhikLogo className="w-12 h-12 transition-transform group-hover:scale-105" />
             <div className="border-r border-purple-200 pr-4">
               <span className="block text-2xl font-extrabold tracking-tight text-[#4C1D95] leading-none">
@@ -452,7 +477,7 @@ export default function HomePage() {
           {/* Center: Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold">
             <Link
-              href="/"
+              href="/home"
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#4C1D95] text-white shadow-sm"
             >
               <Home className="w-4 h-4" />
@@ -487,7 +512,7 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          {/* Right: Language Switcher, Create Account, Log In, Quick Exit */}
+          {/* Right: Language Switcher, Auth State, Quick Exit */}
           <div className="flex items-center gap-2">
             {/* Language Dropdown */}
             <div className="relative flex items-center bg-purple-50 border border-purple-200 rounded-full px-2.5 py-1.5">
@@ -505,23 +530,37 @@ export default function HomePage() {
               </select>
             </div>
 
-            {/* Create Account Button */}
-            <button
-              onClick={() => setAuthModal('signup')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-purple-300 bg-white text-[#4C1D95] text-xs font-semibold hover:bg-purple-50 transition"
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              {t.nav.signup}
-            </button>
+            {user ? (
+              <div className="flex items-center gap-2">
+                <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-purple-100 text-[#4C1D95] text-xs font-bold">
+                  @{user.user_metadata?.username || user.email?.split('@')[0]}
+                </span>
+                <button
+                  onClick={handleSignOut}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-purple-300 bg-white text-[#4C1D95] text-xs font-semibold hover:bg-purple-50 transition"
+                >
+                  {t.nav.signout}
+                </button>
+              </div>
+            ) : (
+              <>
+                <button
+                  onClick={() => setAuthModal('signup')}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-purple-300 bg-white text-[#4C1D95] text-xs font-semibold hover:bg-purple-50 transition"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  {t.nav.signup}
+                </button>
 
-            {/* Log In Button */}
-            <button
-              onClick={() => setAuthModal('login')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#5B21B6] text-white text-xs font-semibold hover:bg-[#4C1D95] shadow-sm transition"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              {t.nav.login}
-            </button>
+                <button
+                  onClick={() => setAuthModal('login')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#5B21B6] text-white text-xs font-semibold hover:bg-[#4C1D95] shadow-sm transition"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  {t.nav.login}
+                </button>
+              </>
+            )}
 
             {/* Trauma-Informed Quick Exit */}
             <button
@@ -536,16 +575,15 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* ==================== HERO SECTION (LEFT TEXT + RIGHT IMAGE BLOCK) ==================== */}
+      {/* ==================== HERO SECTION ==================== */}
       <main className="flex-1">
         <section className="relative overflow-hidden pt-8 pb-12 lg:pt-12 lg:pb-16">
-          {/* Soft ambient purple glow */}
           <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-12 right-0 w-[30rem] h-[30rem] bg-fuchsia-200/30 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Block: App Title, Reassuring Subtitle & Action Buttons */}
+              {/* Left Block: Title, Subtitle & CTAs */}
               <div className="lg:col-span-5 space-y-5 text-left">
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#4C1D95] tracking-tight">
                   {t.hero.title}
@@ -566,7 +604,6 @@ export default function HomePage() {
                   {t.hero.description}
                 </p>
 
-                {/* Primary CTAs */}
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">
                   <Link
                     href="/report"
@@ -576,28 +613,21 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
 
-                  <Link
-                    href="/report?health=true"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#4C1D95] border-2 border-purple-300 font-bold text-sm sm:text-base hover:bg-purple-50 transition"
-                  >
-                    <Heart className="w-4 h-4 text-purple-600" />
-                    {t.hero.ctaHelp}
-                  </Link>
+                  
                 </div>
               </div>
 
-              {/* Right Block: Dedicated Image Container for Real Ethiopian Women Photo */}
+              {/* Right Block: Women Solidarity Photo */}
               <div className="lg:col-span-7">
                 <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-purple-100 via-purple-50 to-white border-2 border-purple-200/80 shadow-xl shadow-purple-900/10 aspect-[16/10] flex items-center justify-center">
                   {!heroImgError ? (
                     <img
-                      src="/hero.jpg"
+                      src="/hero1.jpg"
                       alt="Diverse Ethiopian women standing together in solidarity"
                       onError={() => setHeroImgError(true)}
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    /* Clean Visual Placeholder until you drop your photo in public/images/hero-women.jpg */
                     <div className="text-center p-8 max-w-md">
                       <MelhikLogo className="w-20 h-20 mx-auto mb-3 opacity-90" />
                       <p className="text-lg font-bold text-[#4C1D95]">
@@ -609,7 +639,6 @@ export default function HomePage() {
                     </div>
                   )}
 
-                  {/* Subtle Bottom Caption Pill */}
                   <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-purple-200 shadow-sm">
                     <span className="text-xs font-bold text-[#4C1D95]">
                       {t.hero.imageCaption}
@@ -627,7 +656,8 @@ export default function HomePage() {
                   return (
                     <Link
                       key={pillar.title}
-                      href={pillar.href}
+                      href=""
+                    
                       className="flex items-center gap-4 pt-3 sm:pt-0 sm:pl-4 first:pt-0 first:pl-0 group"
                     >
                       <div className="w-12 h-12 rounded-full bg-purple-100 text-[#5B21B6] flex items-center justify-center shrink-0 group-hover:bg-[#5B21B6] group-hover:text-white transition">
@@ -647,10 +677,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ==================== SLIDING QUOTES SECTION (BEFORE FOOTER) ==================== */}
+        {/* ==================== SLIDING QUOTES SECTION ==================== */}
         <section className="py-12 lg:py-16 bg-gradient-to-b from-white to-[#F3E8FF] border-t border-purple-100">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Section Title */}
             <div className="text-center mb-8">
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#4C1D95]">
                 {t.quotesSection.heading}
@@ -660,10 +689,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Interactive Quote Card Slider */}
             <div className="relative bg-white rounded-3xl border-2 border-purple-200 shadow-xl shadow-purple-900/5 p-6 sm:p-10">
               <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
-                {/* Portrait Frame (Ready for real photos in public/images/quotes/) */}
                 <div className="w-32 h-36 sm:w-40 sm:h-44 rounded-2xl overflow-hidden bg-gradient-to-br from-purple-200 to-purple-100 border-2 border-purple-300 shrink-0 flex flex-col items-center justify-center text-center p-2 shadow-md">
                   <img
                     src={quotes[currentQuote].image}
@@ -682,7 +709,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Translated Quote Text */}
                 <div className="flex-1 text-center md:text-left space-y-3">
                   <p className="text-lg sm:text-xl italic font-medium text-[#2E1065] leading-relaxed">
                     “{quotes[currentQuote].quote}”
@@ -698,7 +724,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Slider Navigation Controls */}
               <div className="mt-6 flex items-center justify-between pt-4 border-t border-purple-100">
                 <button
                   onClick={prevQuote}
@@ -708,7 +733,6 @@ export default function HomePage() {
                   <ChevronLeft className="w-5 h-5" />
                 </button>
 
-                {/* Dots */}
                 <div className="flex items-center gap-2">
                   {quotes.map((_, i) => (
                     <button
@@ -738,7 +762,6 @@ export default function HomePage() {
       {/* ==================== DEEP PURPLE FOOTER ==================== */}
       <footer className="bg-gradient-to-r from-[#3B0764] via-[#4C1D95] to-[#3B0764] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-          {/* Emergency Numbers */}
           <div className="flex flex-wrap items-center justify-center gap-4 font-semibold">
             <a
               href="tel:1234"
@@ -757,7 +780,6 @@ export default function HomePage() {
             </a>
           </div>
 
-          {/* Center Contact Us Pill */}
           <Link
             href="/learn"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-purple-300/60 bg-white/10 hover:bg-white/20 font-semibold transition"
@@ -766,91 +788,23 @@ export default function HomePage() {
             {t.footer.contactBtn}
           </Link>
 
-          {/* Right Brand Tagline */}
           <div className="flex items-center gap-3 text-xs sm:text-sm text-purple-200 font-medium">
             <span>{t.footer.tagline}</span>
           </div>
         </div>
       </footer>
 
-      {/* ==================== LOGIN / SIGNUP MODAL ==================== */}
+      {/* ==================== SUPABASE AUTH MODAL ==================== */}
       {authModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-purple-200 shadow-2xl relative">
-            <button
-              onClick={() => setAuthModal(null)}
-              className="absolute top-4 right-4 text-purple-500 hover:text-purple-800"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3 mb-4">
-              <MelhikLogo className="w-10 h-10" />
-              <div>
-                <h3 className="text-xl font-extrabold text-[#4C1D95]">
-                  {authModal === 'login' ? t.nav.login : t.nav.signup}
-                </h3>
-                <p className="text-xs text-purple-700">
-                  Optional account to track reports & Safe Circle posts across devices
-                </p>
-              </div>
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setAuthModal(null);
-              }}
-              className="space-y-3"
-            >
-              {authModal === 'signup' && (
-                <div>
-                  <label className="block text-xs font-bold text-[#3B0764] mb-1">
-                    Nickname or Display Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g., Selam"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  />
-                </div>
-              )}
-
-              <div>
-                <label className="block text-xs font-bold text-[#3B0764] mb-1">
-                  Email or Phone
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="name@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#3B0764] mb-1">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-[#4C1D95] text-white font-bold text-sm hover:bg-[#3B0764] transition flex items-center justify-center gap-2 mt-2"
-              >
-                <Lock className="w-4 h-4" />
-                {authModal === 'login' ? t.nav.login : t.nav.signup}
-              </button>
-            </form>
-          </div>
-        </div>
+        <AuthModal
+          initialMode={authModal}
+          onClose={() => setAuthModal(null)}
+          onAuthSuccess={(loggedInUser) => {
+            if (loggedInUser?.user_metadata?.preferred_language) {
+              setLang(loggedInUser.user_metadata.preferred_language);
+            }
+          }}
+        />
       )}
     </div>
   );
